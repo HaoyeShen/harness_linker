@@ -1,0 +1,30 @@
+{
+  "name": "harness_linker",
+  "private": true,
+  "version": "0.4.3",
+  "description": "Local multi-harness collaboration over MCP stdio with a native macOS console",
+  "type": "module",
+  "engines": {
+    "node": ">=24.9.0"
+  },
+  "scripts": {
+    "check": "tsc --noEmit",
+    "bundle": "node scripts/bundle.mjs",
+    "build": "npm run check && npm run bundle && bash scripts/macos.sh",
+    "test": "npm run check && npm run bundle && node --test tests/*.test.mjs",
+    "install:mac": "bash scripts/install.sh",
+    "preview": "swiftc -D PREVIEW -swift-version 5 -target \"$(uname -m)-apple-macos14.0\" mac/*.swift scripts/Render.swift -o build/preview && node scripts/preview.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "jsonc-parser": "^3.3.1",
+    "smol-toml": "^1.9.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.5",
+    "esbuild": "^0.28.2",
+    "prettier": "^3.10.3",
+    "typescript": "5.9"
+  }
+}
